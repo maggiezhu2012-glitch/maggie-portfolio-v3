@@ -1,0 +1,185 @@
+[
+  {
+    "id": "echoing",
+    "title": "Echoing Islands",
+    "kind": "游戏视觉 / 界面与交互",
+    "description": "以奇幻群岛为舞台，将角色、场景氛围与游戏界面组织为统一的冒险体验。",
+    "cover": "/portfolio/echoing/cover.jpg",
+    "images": [
+      {
+        "src": "/portfolio/echoing/detail-0.jpg",
+        "alt": "01-项目介绍",
+        "width": 2082,
+        "height": 1634
+      },
+      {
+        "src": "/portfolio/echoing/detail-1.jpg",
+        "alt": "02-设计过程",
+        "width": 941,
+        "height": 1672
+      },
+      {
+        "src": "/portfolio/echoing/detail-2.jpg",
+        "alt": "03-01-英雄角色",
+        "width": 1254,
+        "height": 1254
+      },
+      {
+        "src": "/portfolio/echoing/detail-3.jpg",
+        "alt": "03-02-角色场景",
+        "width": 1376,
+        "height": 768
+      },
+      {
+        "src": "/portfolio/echoing/detail-4.jpg",
+        "alt": "03-最终展示",
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "videos": [
+      {
+        "src": "/portfolio/echoing/demo.mp4",
+        "label": "大厅场景动效"
+      }
+    ]
+  },
+  {
+    "id": "boomer",
+    "title": "BOOMER SQUAD",
+    "kind": "动物 IP / 角色与视觉叙事",
+    "description": "从角色性格到团队群像，探索统一视觉语言下的角色差异与故事延展。",
+    "cover": "/portfolio/boomer/cover-updated.png",
+    "images": [
+      {
+        "src": "/portfolio/boomer/detail-5.jpg",
+        "alt": "03-最终展示",
+        "width": 1600,
+        "height": 9103
+      }
+    ],
+    "videos": []
+  },
+  {
+    "id": "dark-matter",
+    "title": "DARK MATTER",
+    "kind": "快闪店概念 / IP 与品牌延展",
+    "description": "以紫黑视觉与怪趣角色串联空间、海报、包装和品牌周边。",
+    "cover": "/portfolio/dark-matter/cover-updated.png",
+    "images": [
+      {
+        "src": "/portfolio/dark-matter/detail-0.jpg",
+        "alt": "01-项目介绍",
+        "width": 1816,
+        "height": 2400
+      },
+      {
+        "src": "/portfolio/dark-matter/detail-1.jpg",
+        "alt": "02-设计过程",
+        "width": 1816,
+        "height": 2400
+      },
+      {
+        "src": "/portfolio/dark-matter/detail-2.jpg",
+        "alt": "03-01-主视觉海报",
+        "width": 1816,
+        "height": 2400
+      },
+      {
+        "src": "/portfolio/dark-matter/detail-3.jpg",
+        "alt": "03-02-品牌周边",
+        "width": 1816,
+        "height": 2400
+      },
+      {
+        "src": "/portfolio/dark-matter/detail-4.jpg",
+        "alt": "03-03-贴纸包装",
+        "width": 1816,
+        "height": 2400
+      },
+      {
+        "src": "/portfolio/dark-matter/detail-5.jpg",
+        "alt": "03-04-潮玩系列",
+        "width": 1816,
+        "height": 2400
+      },
+      {
+        "src": "/portfolio/dark-matter/detail-6.jpg",
+        "alt": "03-最终展示",
+        "width": 1816,
+        "height": 2400
+      }
+    ],
+    "videos": []
+  },
+  {
+    "id": "deer",
+    "title": "鹿角女孩",
+    "kind": "个人 IP / 场景与衍生设计",
+    "description": "从角色设定、二维探索到三维迭代，展示 AI 辅助创作与场景、衍生应用的完整思路。",
+    "cover": "/portfolio/deer/cover.jpg",
+    "images": [
+      {
+        "src": "/portfolio/deer/case-2026-00.png",
+        "alt": "案例开篇",
+        "width": 1200,
+        "height": 78
+      },
+      {
+        "src": "/portfolio/deer/case-2026-01.png",
+        "alt": "鹿角女孩主视觉",
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "src": "/portfolio/deer/case-2026-02.png",
+        "alt": "角色概念",
+        "width": 1200,
+        "height": 227
+      },
+      {
+        "src": "/portfolio/deer/case-2026-03.png",
+        "alt": "AI 创作四步导览",
+        "width": 1200,
+        "height": 1080
+      },
+      {
+        "src": "/portfolio/deer/case-2026-04.png",
+        "alt": "第一步至第四步：二维探索、三维转换、细节迭代与表情动作",
+        "width": 1200,
+        "height": 3577
+      },
+      {
+        "src": "/portfolio/deer/case-2026-05.png",
+        "alt": "三维定稿与三视图",
+        "width": 1200,
+        "height": 1679
+      },
+      {
+        "src": "/portfolio/deer/case-2026-06.png",
+        "alt": "场景延展",
+        "width": 1200,
+        "height": 1063
+      },
+      {
+        "src": "/portfolio/deer/case-2026-07.png",
+        "alt": "应用设计",
+        "width": 1200,
+        "height": 480
+      },
+      {
+        "src": "/portfolio/deer/case-2026-08.png",
+        "alt": "贴纸与拼豆衍生",
+        "width": 1200,
+        "height": 1101
+      },
+      {
+        "src": "/portfolio/deer/case-2026-09.png",
+        "alt": "案例结语",
+        "width": 1200,
+        "height": 367
+      }
+    ],
+    "videos": []
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "echoing-2",
+    "projectId": "echoing",
+    "src": "/portfolio/explorations/echoing-2.jpg",
+    "ratio": 1.0,
+    "width": 1000,
+    "height": 1000
+  },
+  {
+    "id": "deer-3",
+    "projectId": "deer",
+    "src": "/portfolio/explorations/deer-3.jpg",
+    "ratio": 0.75,
+    "width": 750,
+    "height": 1000
+  },
+  {
+    "id": "boomer-2",
+    "projectId": "boomer",
+    "src": "/portfolio/explorations/boomer-2.jpg",
+    "ratio": 0.75,
+    "width": 750,
+    "height": 1000
+  },
+  {
+    "id": "dark-matter-2",
+    "projectId": "dark-matter",
+    "src": "/portfolio/explorations/dark-matter-event.jpg",
+    "ratio": 0.733,
+    "width": 733,
+    "height": 1000,
+    "project": {
+      "id": "dark-matter",
+      "title": "DARK MATTER",
+      "kind": "快闪店概念 / IP 与品牌延展",
+      "description": "以紫黑视觉与怪趣角色串联空间、海报、包装和品牌周边。",
+      "cover": "/portfolio/dark-matter/cover.jpg",
+      "images": [
+        {
+          "src": "/portfolio/dark-matter/event-poster.jpg",
+          "alt": "事件海报",
+          "width": 1334,
+          "height": 1818
+        }
+      ],
+      "videos": []
+    }
+  },
+  {
+    "id": "echoing-3",
+    "projectId": "echoing",
+    "src": "/portfolio/explorations/echoing-3.jpg",
+    "ratio": 1.7921146953405018,
+    "width": 1000,
+    "height": 558
+  },
+  {
+    "id": "boomer-3",
+    "projectId": "boomer",
+    "src": "/portfolio/explorations/boomer-3.jpg",
+    "ratio": 0.745,
+    "width": 745,
+    "height": 1000
+  },
+  {
+    "id": "deer-2",
+    "projectId": "deer",
+    "src": "/portfolio/explorations/deer-2.jpg",
+    "ratio": 0.75,
+    "width": 750,
+    "height": 1000
+  },
+  {
+    "id": "dark-matter-5",
+    "projectId": "dark-matter",
+    "src": "/portfolio/explorations/dark-matter-5.jpg",
+    "ratio": 0.756,
+    "width": 756,
+    "height": 1000
+  },
+  {
+    "id": "neonov-luna",
+    "src": "/portfolio/explorations/neonov-luna.jpg",
+    "ratio": 0.75,
+    "width": 750,
+    "height": 1000,
+    "project": {
+      "id": "neonov-luna",
+      "title": "NEONOV · LUNA",
+      "kind": "角色视觉 / 海报设计",
+      "description": "",
+      "images": [
+        {
+          "src": "/portfolio/neonov/luna.jpg",
+          "alt": "LUNA · The Dream Maker",
+          "width": 1774,
+          "height": 2365
+        }
+      ],
+      "videos": []
+    }
+  },
+  {
+    "id": "cloudoo-poster",
+    "src": "/portfolio/explorations/cloudoo-poster.jpg",
+    "ratio": 0.67,
+    "width": 670,
+    "height": 1000,
+    "project": {
+      "id": "cloudoo-poster",
+      "title": "Cloudoo",
+      "kind": "品牌运营视觉 / 海报设计",
+      "description": "",
+      "images": [
+        {
+          "src": "/portfolio/cloudoo/poster.jpg",
+          "alt": "Cloudoo 露营主题海报",
+          "width": 1677,
+          "height": 2500
+        }
+      ],
+      "videos": []
+    }
+  },
+  {
+    "id": "echoing-4",
+    "projectId": "echoing",
+    "src": "/portfolio/explorations/echoing-4.jpg",
+    "ratio": 1.7793594306049823,
+    "width": 1000,
+    "height": 562
+  },
+  {
+    "id": "dark-matter-3",
+    "projectId": "dark-matter",
+    "src": "/portfolio/explorations/dark-matter-3.jpg",
+    "ratio": 0.756,
+    "width": 756,
+    "height": 1000
+  }
+]

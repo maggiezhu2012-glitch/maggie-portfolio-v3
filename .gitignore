@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.pnpm-store/
+.desktop-review.png
+.mobile-review.png
+.DS_Store
+.netlify/
+.agents/
