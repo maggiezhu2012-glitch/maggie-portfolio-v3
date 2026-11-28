@@ -2,7 +2,7 @@
 
 祝海蓉的视觉设计、品牌设计与 AI 创意作品集。此仓库仅管理第三版，独立于第一版、第二版。
 
-网站：https://maggiezhu2012-glitch.github.io/maggie-portfolio-v3/
+网站：https://maggie-portfolio-v3.pages.dev/
 
 ## 本地运行
 
@@ -15,7 +15,11 @@ pnpm dev
 
 ## 发布
 
-推送 main 后，GitHub Actions 自动测试、构建并部署到本仓库 GitHub Pages。
+推送 main 后，Cloudflare Pages 自动从本仓库构建并发布第三版。
+
+Cloudflare 项目：`maggie-portfolio-v3`；生产分支：`main`；构建命令：`pnpm run build`；输出目录：`dist`。
+
+GitHub Pages 工作流仅保留手动触发，作为原有备用地址。
 
 ```sh
 node --test tests/*.test.mjs
