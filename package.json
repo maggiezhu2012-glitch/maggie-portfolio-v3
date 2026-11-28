@@ -18,5 +18,6 @@
     "react-dom": "latest",
     "typescript": "latest",
     "vite": "latest"
-  }
+  },
+  "packageManager": "pnpm@10.11.0"
 }
