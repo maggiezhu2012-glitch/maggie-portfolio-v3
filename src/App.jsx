@@ -4,18 +4,22 @@ import WaterSurface from './WaterSurface'
 import LuminousCopy from './LuminousCopy'
 import WorkGallery from './WorkGallery'
 import { nextScene } from './scene'
+import { playWithFallback } from './playback'
 
 export default function App() {
   const [scene,setScene]=useState(0), [playing,setPlaying]=useState(false), [error,setError]=useState(false)
+  const [worksReady,setWorksReady]=useState(false), [openingReady,setOpeningReady]=useState(false)
+  const playback=useRef(null)
   const first=useRef(null), second=useRef(null), opening=useRef(null), about=useRef(null), experience=useRef(null), media=useRef(null)
   const state=useRef({scene:0,playing:false,until:0})
   const reduced=useRef(matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const updateScene=useCallback(value=>{state.current.scene=value;setScene(value)},[])
+  const updateScene=useCallback(value=>{if(value===3)setWorksReady(true);state.current.scene=value;setScene(value)},[])
   const finish=useCallback(()=>{
     state.current.playing=false;state.current.until=performance.now()+800;setPlaying(false)
   },[])
   const go=useCallback(async(target)=>{
-    if(state.current.playing)return
+    if(target===3&&state.current.playing){playback.current?.();first.current.pause();second.current.pause();finish()}
+    else if(state.current.playing)return
     setError(false)
     if(target===3){updateScene(3);requestAnimationFrame(()=>document.getElementById('works').scrollIntoView({behavior:reduced.current?'instant':'smooth'}));return}
     const previous=Math.min(state.current.scene,2)
@@ -24,9 +28,11 @@ export default function App() {
     const video=target===1?first.current:second.current
     const shouldPlay=target>previous&&!reduced.current
     media.current=video;updateScene(target)
-    if(!shouldPlay){video.currentTime=Math.max(0,(video.duration||4.04)-.05);return}
-    video.currentTime=0;state.current.playing=true;setPlaying(true)
-    try{await video.play()}catch{setError(true);finish()}
+    if(!shouldPlay)return
+    playback.current?.()
+    if(!video.getAttribute('src'))video.src=video.dataset.src
+    video.currentTime=0;state.current.playing=true
+    playback.current=playWithFallback(video,{onStart:()=>setPlaying(true),onFinish:finish})
   },[finish,updateScene])
   useEffect(()=>{
     media.current=opening.current
@@ -56,6 +62,7 @@ export default function App() {
     if(scene<3)document.body.style.overflow='hidden'
     return()=>{document.body.style.overflow=old}
   },[scene])
+  useEffect(()=>()=>{playback.current?.()},[])
   const display=Math.min(scene,2)
   useEffect(()=>{
     media.current=playing?(display===1?first.current:second.current):[opening.current,about.current,experience.current][display]
@@ -66,11 +73,11 @@ export default function App() {
     <main>
       <section className={`story scene-${display} ${playing?'is-playing':''}`} id="top" aria-label="祝海蓉的设计作品集" aria-busy={playing}>
         <div className="story-media">
-          <img ref={opening} className={`opening-image ${display===0?'visible':''}`} src={assetUrl('/portfolio/opening.png')} alt="" fetchPriority="high" />
-          <img ref={about} className={`opening-image ${display===1&&!playing?'visible':''}`} src={assetUrl('/portfolio/about.png')} alt="" />
-          <img ref={experience} className={`opening-image ${display===2&&!playing?'visible':''}`} src={assetUrl('/portfolio/experience.png?v=5972d8624d2c')} alt="" />
-          <video ref={first} className={display===1&&playing?'visible':''} src={assetUrl('/portfolio/intro.mp4?v=7a64accfaa1b')} poster={assetUrl('/portfolio/opening.png')} muted playsInline preload="auto" onEnded={finish} onError={()=>{setError(true);finish()}} />
-          <video ref={second} className={display===2&&playing?'visible':''} src={assetUrl('/portfolio/experience.mp4')} poster={assetUrl('/portfolio/experience.jpg')} muted playsInline preload="auto" onEnded={finish} onError={()=>{setError(true);finish()}} />
+          <img ref={opening} className={`opening-image ${display===0?'visible':''}`} src={assetUrl('/portfolio/opening-lossless.webp')} alt="" fetchPriority="high" onLoad={()=>setOpeningReady(true)} />
+          <img ref={about} className={`opening-image ${display===1&&!playing?'visible':''}`} src={openingReady?assetUrl('/portfolio/about-lossless.webp'):undefined} alt="" />
+          <img ref={experience} className={`opening-image ${display===2&&!playing?'visible':''}`} src={openingReady?assetUrl('/portfolio/experience-lossless.webp'):undefined} alt="" />
+          <video ref={first} className={display===1&&playing?'visible':''} data-src={assetUrl('/portfolio/intro.mp4?v=7a64accfaa1b')} muted playsInline preload="none" onEnded={finish} onError={()=>{setError(true);finish()}} />
+          <video ref={second} className={display===2&&playing?'visible':''} data-src={assetUrl('/portfolio/experience.mp4')} muted playsInline preload="none" onEnded={finish} onError={()=>{setError(true);finish()}} />
           <WaterSurface videoRef={media} enabled={!playing&&!reduced.current}/>
         </div>
         <div className="story-shade"/>
@@ -90,7 +97,7 @@ export default function App() {
         <div className="story-footer"><span className="signature">ART DIRECTION & VISUAL DESIGN</span><div className="scene-tabs" aria-label="选择展示画面">{['开场','关于我','设计理念'].map((label,i)=><button key={label} aria-label={label} aria-current={display===i?'step':undefined} disabled={playing} onClick={()=>go(i)}>{String(i+1).padStart(2,'0')}</button>)}</div><div className="story-links"><button className="text-link" disabled={playing} onClick={()=>go(3)}>精选作品 ↗</button><button className="next-scene" disabled={playing} onClick={()=>go(display+1)}>{playing?'画面过渡中':display===2?'探索我的作品':'进入下一个画面'}<span>↓</span></button></div></div>
         {error&&<div className="media-error" role="status">视频暂时无法播放。<button onClick={()=>go(3)}>直接浏览作品 ↗</button></div>}
       </section>
-      <WorkGallery onReturn={()=>go(0)}/>
+      {worksReady&&<WorkGallery onReturn={()=>go(0)}/>}
     </main>
   </>
 }
