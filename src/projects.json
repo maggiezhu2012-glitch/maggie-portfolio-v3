@@ -68,46 +68,10 @@
     "cover": "/portfolio/dark-matter/cover-updated.png",
     "images": [
       {
-        "src": "/portfolio/dark-matter/detail-0.jpg",
-        "alt": "01-项目介绍",
-        "width": 1816,
-        "height": 2400
-      },
-      {
-        "src": "/portfolio/dark-matter/detail-1.jpg",
-        "alt": "02-设计过程",
-        "width": 1816,
-        "height": 2400
-      },
-      {
-        "src": "/portfolio/dark-matter/detail-2.jpg",
-        "alt": "03-01-主视觉海报",
-        "width": 1816,
-        "height": 2400
-      },
-      {
-        "src": "/portfolio/dark-matter/detail-3.jpg",
-        "alt": "03-02-品牌周边",
-        "width": 1816,
-        "height": 2400
-      },
-      {
-        "src": "/portfolio/dark-matter/detail-4.jpg",
-        "alt": "03-03-贴纸包装",
-        "width": 1816,
-        "height": 2400
-      },
-      {
-        "src": "/portfolio/dark-matter/detail-5.jpg",
-        "alt": "03-04-潮玩系列",
-        "width": 1816,
-        "height": 2400
-      },
-      {
-        "src": "/portfolio/dark-matter/detail-6.jpg",
-        "alt": "03-最终展示",
-        "width": 1816,
-        "height": 2400
+        "src": "/portfolio/dark-matter/case-study-20261201.png",
+        "alt": "暗物质完整项目案例：项目概述、设计目标、IP与品牌延展、AI制作流程和快闪空间",
+        "width": 1200,
+        "height": 10898
       }
     ],
     "videos": []
