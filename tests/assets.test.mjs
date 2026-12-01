@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 const projects=JSON.parse(readFileSync(new URL('../src/projects.json',import.meta.url)))
 test('all curated projects have usable local covers, details and media',()=>{
- assert.equal(projects.length,5)
+ assert.equal(projects.length,6)
  for(const p of projects){
   assert.ok(p.images.length>0)
   for(const path of [p.cover,...p.images.map(i=>i.src),...p.videos.map(v=>v.src)]){

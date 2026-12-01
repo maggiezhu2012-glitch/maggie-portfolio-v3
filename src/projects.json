@@ -197,5 +197,63 @@
       }
     ],
     "videos": []
+  },
+  {
+    "id": "chengxin-cny",
+    "title": "橙心优选 · 年货节",
+    "kind": "营销视觉 / 年货节活动设计",
+    "description": "围绕年货节活动，展示项目目标、设计策略、活动主视觉、交互框架与商品模块的完整设计过程。",
+    "cover": "/portfolio/chengxin-cny/cover-20261201.jpg",
+    "images": [
+      {
+        "src": "/portfolio/chengxin-cny/pdf-page-06.jpg",
+        "alt": "年货节项目开篇",
+        "width": 2200,
+        "height": 1238
+      },
+      {
+        "src": "/portfolio/chengxin-cny/pdf-page-07.jpg",
+        "alt": "项目概述与设计目标",
+        "width": 2200,
+        "height": 1238
+      },
+      {
+        "src": "/portfolio/chengxin-cny/pdf-page-08.jpg",
+        "alt": "设计策略与执行",
+        "width": 2200,
+        "height": 1238
+      },
+      {
+        "src": "/portfolio/chengxin-cny/pdf-page-09.jpg",
+        "alt": "活动主视觉",
+        "width": 2200,
+        "height": 1238
+      },
+      {
+        "src": "/portfolio/chengxin-cny/pdf-page-10.jpg",
+        "alt": "交互框架",
+        "width": 2200,
+        "height": 1238
+      },
+      {
+        "src": "/portfolio/chengxin-cny/pdf-page-11.jpg",
+        "alt": "商品与优惠模块",
+        "width": 2200,
+        "height": 1238
+      },
+      {
+        "src": "/portfolio/chengxin-cny/pdf-page-12.jpg",
+        "alt": "页面设计展示",
+        "width": 2200,
+        "height": 1238
+      },
+      {
+        "src": "/portfolio/chengxin-cny/pdf-page-13.jpg",
+        "alt": "项目总结",
+        "width": 2200,
+        "height": 1238
+      }
+    ],
+    "videos": []
   }
 ]
