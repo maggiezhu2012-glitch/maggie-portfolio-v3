@@ -151,5 +151,51 @@
       }
     ],
     "videos": []
+  },
+  {
+    "id": "packaging",
+    "title": "滴滴果园 · 包装设计",
+    "kind": "包装设计 / 品牌视觉与延展",
+    "description": "以滴滴果园包装设计为主线，展示项目背景与目标、品牌图形和色彩、包装结构及相关物料延展。",
+    "cover": "/portfolio/packaging/cover-20261201.jpg",
+    "images": [
+      {
+        "src": "/portfolio/packaging/pdf-page-20.jpg",
+        "alt": "项目开篇",
+        "width": 2200,
+        "height": 1238
+      },
+      {
+        "src": "/portfolio/packaging/pdf-page-21.jpg",
+        "alt": "包装设计方法",
+        "width": 2200,
+        "height": 1238
+      },
+      {
+        "src": "/portfolio/packaging/pdf-page-22.jpg",
+        "alt": "项目背景与设计目标",
+        "width": 2200,
+        "height": 1238
+      },
+      {
+        "src": "/portfolio/packaging/pdf-page-23.jpg",
+        "alt": "品牌图形、字体与色彩",
+        "width": 2200,
+        "height": 1238
+      },
+      {
+        "src": "/portfolio/packaging/pdf-page-24.jpg",
+        "alt": "包装结构与设计展示",
+        "width": 2200,
+        "height": 1238
+      },
+      {
+        "src": "/portfolio/packaging/pdf-page-25.jpg",
+        "alt": "卡片与包装延展",
+        "width": 2200,
+        "height": 1238
+      }
+    ],
+    "videos": []
   }
 ]
