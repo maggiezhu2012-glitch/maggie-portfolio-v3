@@ -49,7 +49,7 @@ export default function WaterSurface({ videoRef, enabled }) {
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true)
     const locations=Object.fromEntries(['viewport','sourceSize','now','drops[0]'].map(n=>[n,gl.getUniformLocation(program,n)]))
     const drops=new Float32Array(24).fill(-10)
-    let cursor=0, last=-Infinity, frame, failed=false
+    let cursor=0, last=-Infinity, frame, failed=false, uploadedSource=null
     const move=e=>{
       const time=performance.now()/1000
       if(time-last<.055)return
@@ -61,19 +61,28 @@ export default function WaterSurface({ videoRef, enabled }) {
     const render=()=>{
       if(failed)return
       const video=videoRef.current
-      if(performance.now()/1000-last>=2){
-        canvas.style.opacity='0'
-      }else if((video?.readyState>=2 || video?.complete && video.naturalWidth>0) && !document.hidden && canvas.getBoundingClientRect().bottom > 0){
+      const ready=video?.readyState>=2 || video?.complete && video.naturalWidth>0
+      if(ready && !document.hidden && canvas.getBoundingClientRect().bottom > 0){
         const rect=canvas.getBoundingClientRect(), ratio=Math.min(devicePixelRatio,2)
         const w=Math.round(rect.width*ratio),h=Math.round(rect.height*ratio)
         if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}
         try{
-          gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,video)
-          gl.uniform2f(locations.viewport,w,h);gl.uniform2f(locations.sourceSize,video.videoWidth||video.naturalWidth,video.videoHeight||video.naturalHeight)
-          gl.uniform1f(locations.now,performance.now()/1000);gl.uniform3fv(locations['drops[0]'],drops)
-          gl.drawArrays(gl.TRIANGLES,0,6);canvas.style.opacity='1'
+          if(uploadedSource!==video || video.videoWidth){
+            gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,video)
+            if(uploadedSource!==video){
+              // Start a gentle ripple as soon as the new image is ready.
+              last=performance.now()/1000
+              drops.set([.5,.5,last],cursor*3);cursor=(cursor+1)%8
+              uploadedSource=video
+            }
+          }
+          if(performance.now()/1000-last<2){
+            gl.uniform2f(locations.viewport,w,h);gl.uniform2f(locations.sourceSize,video.videoWidth||video.naturalWidth,video.videoHeight||video.naturalHeight)
+            gl.uniform1f(locations.now,performance.now()/1000);gl.uniform3fv(locations['drops[0]'],drops)
+            gl.drawArrays(gl.TRIANGLES,0,6);canvas.style.opacity='1'
+          }else canvas.style.opacity='0'
         }catch{failed=true;canvas.style.opacity='0'}
-      }
+      }else canvas.style.opacity='0'
       frame=requestAnimationFrame(render)
     }
     frame=requestAnimationFrame(render)
