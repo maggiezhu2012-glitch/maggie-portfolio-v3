@@ -90,7 +90,7 @@ export default function App() {
           <img ref={opening} className={`opening-image ${still===0?'visible':''}`} src={assetUrl('/portfolio/opening-lossless.webp')} alt="" fetchPriority="high" onLoad={()=>setOpeningReady(true)} />
           <img ref={about} className={`opening-image ${still===1?'visible':''}`} src={openingReady?assetUrl('/portfolio/about-lossless.webp'):undefined} alt="" fetchPriority="low" onLoad={()=>setAboutReady(true)} />
           <img ref={experience} className={`opening-image ${still===2?'visible':''}`} src={openingReady&&scene>0?assetUrl('/portfolio/experience-lossless.webp'):undefined} alt="" fetchPriority="low" onLoad={()=>setExperienceReady(true)} />
-          <video ref={first} className={display===1&&playing?'visible':''} data-src={assetUrl('/portfolio/intro.mp4?v=7a64accfaa1b')} muted playsInline preload="none" />
+          <video ref={first} className={display===1&&playing?'visible':''} data-src={assetUrl('/portfolio/intro.mp4?v=d09786d878c9')} muted playsInline preload="none" />
           <video ref={second} className={display===2&&playing?'visible':''} data-src={assetUrl('/portfolio/experience.mp4')} muted playsInline preload="none" />
           <WaterSurface videoRef={media} enabled={!playing&&!reduced.current}/>
         </div>
